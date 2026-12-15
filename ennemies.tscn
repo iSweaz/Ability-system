@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://delkjvapuqw82"]
+
+[ext_resource type="Script" uid="uid://buhcbbncrnirw" path="res://scripts/ennemies_tracker.gd" id="1_kfnja"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dv6nb"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_dv6nb"]
+material = SubResource("StandardMaterial3D_dv6nb")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dv6nb"]
+
+[node name="Ennemie" type="Area3D" unique_id=1218948472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("1_kfnja")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=127629748]
+mesh = SubResource("CapsuleMesh_dv6nb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1909783125]
+shape = SubResource("CapsuleShape3D_dv6nb")

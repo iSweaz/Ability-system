@@ -1,4 +1,4 @@
-extends Node
+extends Area3D
 class_name Ennemies
 
 @export var immunities: Array[StringName] = []  
@@ -33,3 +33,5 @@ func _process(delta: float) -> void:
 		if effect.elapsed >= effect.duration:
 			effect.on_end(self)
 			_effects.erase(effect)
+	if vie <= 0 :
+		queue_free()

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://kn70k1itserr"]
+
+[ext_resource type="PackedScene" uid="uid://delkjvapuqw82" path="res://ennemies.tscn" id="1_a202f"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_epsk3"]
+albedo_color = Color(0.50399524, 0.61537796, 0.2646205, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_dv6nb"]
+material = SubResource("StandardMaterial3D_epsk3")
+size = Vector2(150, 150)
+
+[node name="Node3D" type="Node3D" unique_id=2088126160]
+
+[node name="player" type="CSGSphere3D" parent="." unique_id=1021618214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5983087, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=126494292]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("QuadMesh_dv6nb")
+
+[node name="Ennemie" parent="." unique_id=1218948472 instance=ExtResource("1_a202f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.802974, 1, 31.396154)
+immunities = Array[StringName]([&"slow", &"burn"])
+
+[node name="Ennemie2" parent="." unique_id=1667382963 instance=ExtResource("1_a202f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.274593, 1, -51.415253)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2084745671]
+transform = Transform3D(0.67928195, 0, -0.7338774, 0, 1, 0, 0.7338774, 0, 0.67928195, -8.42757, 5.8231697, 9.111298)
